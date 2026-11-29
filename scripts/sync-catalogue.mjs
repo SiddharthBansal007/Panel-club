@@ -323,6 +323,7 @@ for(const show of shows){
   else{guest=splitHosts(show.host).join(', ');warnings.push(`No guest credits, using host (${show.name}): ${title}`);}
   knownVideos.add(candidate.videoId);
   const episode={title,videoId:candidate.videoId,guest};
+  if(candidate.published&&Number.isFinite(Date.parse(candidate.published)))episode.publishedAt=new Date(candidate.published).toISOString();
   if(meta.duration)episode.duration=meta.duration;
   newEpisodes.push(episode);
   added.push({show:show.name,title,videoId:candidate.videoId,guest});

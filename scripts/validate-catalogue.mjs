@@ -27,6 +27,7 @@ for(const show of shows){
  if(show.episodes?.[0]?.videoId!==show.coverVideoId)errors.push(`Cover is not episode 1 for ${show.name}`);
 
  for(const episode of show.episodes??[]){
+  if(episode.publishedAt!==undefined&&!Number.isFinite(Date.parse(episode.publishedAt)))errors.push(`Invalid publication date: ${show.name} — ${episode.title}`);
   const creditedGuest=(guestOverrides[episode.videoId]??episode.guest??'').trim();
   const names=guestPanelists(show.host,creditedGuest);
   const guest=names.join(', ');

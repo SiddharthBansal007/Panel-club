@@ -5,10 +5,10 @@ The Indian comedy directory in one place — comedy panels, game shows and roast
 ## Features
 
 - Browse India's comedy panels, game shows, roasts and advice shows.
-- Search across shows, hosts, guests and episode titles.
+- Search across shows, hosts, guests/panelists and episode titles, with matching episodes and direct YouTube links on the home page.
 - Filter by category: Panel shows, Game shows, Roasts, Advice & banter.
 - Per-show episode modal with guest/panelist listing and YouTube deep-links.
-- Auto-rotating show spotlight with manual controls.
+- Manual episode carousel featuring the latest listed public episode from each show, with no countdown or automatic rotation.
 - Vercel Speed Insights and Analytics integrated in the root layout.
 
 ## Getting started
@@ -35,6 +35,10 @@ The dev server runs at `http://127.0.0.1:3000`.
 ## Data
 
 Show and episode data lives in `app/shows.json` with optional guest overrides in `app/guest-overrides.json`. The catalogue is validated before every build.
+
+The carousel uses the last public episode in each show's catalogue (episodes are stored oldest to newest). New synced episodes retain YouTube's `publishedAt` date; dated selections appear newest first, followed by legacy selections in show order. Older entries have no upload dates, so the carousel describes them as the latest **listed** episodes rather than claiming a global release order.
+
+Run the home discovery regression checks with `node --experimental-strip-types --test scripts/catalogue.test.mjs` (Node 22.6+).
 
 - Thumbnails and videos are linked via YouTube.
 - This project uses static export (`output: 'export'` in `next.config.ts`), so images are unoptimized.
