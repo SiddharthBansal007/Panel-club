@@ -16,14 +16,19 @@ function episodeInfo(show:string,title:string,index:number){
  const episodeMatch=title.match(/EP(?:ISODE)?\.?\s*0?(\d+)/i);
  const wordMatch=title.match(/episode\s+(one|two|three|four|five|six|seven|eight|nine|ten)\b/i);
  const partMatch=title.match(/\bP(?:ART|T)?\s*[-.]?\s*\(?(\d+)/i);
- let season=seasonMatch?Number(seasonMatch[1]):undefined;
- let episode=episodeMatch?Number(episodeMatch[1]):wordMatch?episodeWords[wordMatch[1].toLowerCase()]:undefined;
+ const sxeMatch=title.match(/\bS(\d+)\s*-?\s*E(\d+)\b/i);
+ let season=sxeMatch?Number(sxeMatch[1]):seasonMatch?Number(seasonMatch[1]):undefined;
+ let episode=sxeMatch?Number(sxeMatch[2]):episodeMatch?Number(episodeMatch[1]):wordMatch?episodeWords[wordMatch[1].toLowerCase()]:undefined;
  if(show==='Relationshit Advice'&&index<28){if(index<6){season=1;episode=index+1}else if(index<16){season=2;episode=index-5}else if(index<21){season=3;episode=index-15}else{season=4;episode=index-20}}
  if(show==='The General Fun Game Show'){if(index<9){season=1}else if(index<17){season=2}else{season=3}if(!episode&&!/finale/i.test(title))episode=index<9?index+1:index<17?index-8:index-16}
  if(show==='Lie Hard'){season=index<10?1:index<16?2:3;if(!episode)episode=index<10?index+1:index<16?index-9:index-15}
  if(show==='Akal ke Ghode'){season=index<14?1:2;episode=index<14?episode??index+1:index-13}
+ if(show==='Unpopular Opinions'){if(index<17){season=1;episode=index+1}else if(!season){season=2;episode=1}}
+ // Spender Bender's own numbering (shown on its thumbnails) counts most live shows but skips three early live specials.
+ let special=false;
+ if(show==='Spender Bender'){const specials=[24,25,47];season=undefined;special=specials.includes(index);episode=special?undefined:index+1-specials.filter(i=>i<index).length}
  if(/premier/i.test(title)&&!episode)episode=1;
- return {season,episode,part:partMatch?Number(partMatch[1]):undefined,finale:/finale/i.test(title)};
+ return {season,episode,special,part:partMatch?Number(partMatch[1]):undefined,finale:/finale/i.test(title)};
 }
 // One season per episode. An untagged episode before a show's last tagged one belongs to the season before it (Season 1 at
 // the start); untagged episodes after it (e.g. Relationshit Advice's weekly uploads after S4) stay seasonless.
@@ -41,12 +46,14 @@ function episodeLabel(show:Show,index:number){
   const kind=bonus?`BONUS EP ${padEpisode(Number(bonus[1]))}`:/\bbts\b|behind the scenes/i.test(title)?'BTS':/bonus clip/i.test(title)?'BONUS CLIP':'';
   return kind?`MEMBERS ONLY · ${kind}`:'MEMBERS ONLY';
  }
- const {episode,part,finale}=episodeInfo(show.name,show.episodes[index].title,index);
+ const {episode,special,part,finale}=episodeInfo(show.name,show.episodes[index].title,index);
  const season=showSeasons(show)[index];
  const prefix=season?`S${season} · `:'';
  const partText=part?` · PT ${padEpisode(part)}`:'';
- if(finale&&!episode)return `${prefix}FINALE${partText}`;
- return `${prefix}EP ${padEpisode(episode??index+1)}${partText}`;
+ if(special)return `${prefix}LIVE SPECIAL${partText}`;
+ const liveText=show.episodes[index].live?' · LIVE':'';
+ if(finale&&!episode)return `${prefix}FINALE${partText}${liveText}`;
+ return `${prefix}EP ${padEpisode(episode??index+1)}${partText}${liveText}`;
 }
 export default function Home(){
  const [query,setQuery]=useState('');const [episodeQuery,setEpisodeQuery]=useState('');const [season,setSeason]=useState<number|null>(null);const [category,setCategory]=useState('All shows');const [selected,setSelected]=useState<Show|null>(null);const [spotlightIndex,setSpotlightIndex]=useState(0);const dialog=useRef<HTMLDialogElement>(null);

@@ -4,6 +4,7 @@ export type Episode = {
   guest: string;
   duration?: number;
   membersOnly?: boolean;
+  live?: boolean;
   publishedAt?: string;
 };
 

@@ -45,7 +45,10 @@
     },
     "Asking for a friend": {},
     "Keep it Kaam": {},
-    "Akal ke Ghode": {},
+    "Akal ke Ghode": {
+      "include": "akal ke ghode",
+      "channelId": "UCmnRK14QGsK4fUz_aHEoB4A"
+    },
     "Loose Emotions": {
       "include": "loose emotions",
       "channelId": "UCai38RWi7uTuT3oJuSMFufw"
@@ -62,6 +65,30 @@
     "The Escape Room": {
       "include": "escape room",
       "channelId": "UCGmhWgV9bmslB0Levatl6qA"
+    },
+    "Joke Funeral": {
+      "include": "joke funeral",
+      "channelId": "UCOu4kfKyeuZ5IibuVByvhgQ"
+    },
+    "Board Game Hour": {
+      "include": "board game hour|\\bbgh\\b|secret hritik",
+      "channelId": "UCzvLvJ8ZApTFUf9i4esM89w"
+    },
+    "Spender Bender": {
+      "include": ".",
+      "channelId": "UCsjwtaCp37i56HyHS_TKIEw"
+    },
+    "Down To Fun": {
+      "include": "down to fun",
+      "channelId": "UCBALnDgaDYqVEvbV18YB01w"
+    },
+    "Kya Matter Hai": {
+      "include": "kya matter",
+      "channelId": "UC0a6k1PuUJrZMJ01xg_wyHQ"
+    },
+    "Unpopular Opinions": {
+      "include": "unpopular\\s*opinion",
+      "channelId": "UCqFea1IRjaG374tRtGQigyg"
     }
   }
 }
