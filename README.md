@@ -36,6 +36,8 @@ The dev server runs at `http://127.0.0.1:3000`.
 
 Show and episode data lives in `app/shows.json` with optional guest overrides in `app/guest-overrides.json`. The catalogue is validated before every build.
 
+Episodes can carry optional flags: `membersOnly: true` for channel-member extras and `live: true` for episodes recorded in front of a live audience (shown as `EP 35 · LIVE`). The sync never sets `live`, so add it by hand when a new episode is a live show — e.g. Spender Bender marks live episodes with a "LIVE" badge on the thumbnail. Episode labels come from the title, with per-show numbering overrides in `episodeInfo` in `app/page.tsx` (e.g. Spender Bender follows its own thumbnail numbering, which skips three early live specials).
+
 The carousel uses the last public episode in each show's catalogue (episodes are stored oldest to newest). New synced episodes retain YouTube's `publishedAt` date; dated selections appear newest first, followed by legacy selections in show order. Older entries have no upload dates, so the carousel describes them as the latest **listed** episodes rather than claiming a global release order.
 
 Run the home discovery regression checks with `node --experimental-strip-types --test scripts/catalogue.test.mjs` (Node 22.6+).
