@@ -40,7 +40,8 @@ for(const show of shows){
   for(const host of splitHosts(show.host))if(!names.some(name=>personKey(name)===personKey(host)))errors.push(`Host missing from Guest/Panelist: ${show.name} — ${episode.title}`);
   if(new Set(names.map(personKey)).size!==names.length)errors.push(`Repeated Guest/Panelist name: ${show.name} — ${episode.title}`);
   // Members-only extras (e.g. Latent bonus episodes) are listed deliberately under their own tab.
-  if(!episode.membersOnly&&/\b(bonus|bonus clip|behind the scenes)\b/i.test(episode.title))errors.push(`Bonus/clip entry remains: ${show.name} — ${episode.title}`);
+  // Full bonus episodes that went public (e.g. "Bonus EP 4") are kept; bonus clips and BTS are not.
+  if(!episode.membersOnly&&/\b(bonus|bonus clip|behind the scenes)\b/i.test(episode.title)&&!/\bbonus\s*ep(isode)?\.?\s*\d+/i.test(episode.title))errors.push(`Bonus/clip entry remains: ${show.name} — ${episode.title}`);
   episodes.push({...episode,show:show.name,guest});
  }
 }

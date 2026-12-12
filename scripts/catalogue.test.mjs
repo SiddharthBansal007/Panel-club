@@ -58,7 +58,7 @@ test('carousel contains the latest listed public episode from every show, exclud
     assert.equal(show.episodes[index],episode);
     assert.ok(!episode.membersOnly);
   }
-  assert.equal(featured[0].episode.videoId,'CswOUBuokjo');
+  assert.equal(featured[0].episode.videoId,'NQ6gWHMvna8');
 });
 
 test('dated selections appear newest first, with deterministic legacy fallback and no members-only shows',()=>{
