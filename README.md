@@ -10,6 +10,7 @@ The Indian comedy directory in one place — comedy panels, game shows and roast
 - Per-show episode modal with guest/panelist listing and YouTube deep-links.
 - Manual episode carousel featuring the latest listed public episode from each show, with no countdown or automatic rotation.
 - Vercel Speed Insights and Analytics integrated in the root layout.
+- Umami Cloud analytics for longer history, loaded only when `NEXT_PUBLIC_UMAMI_WEBSITE_ID` is set (Vercel → Settings → Environment Variables). Custom click events: `Watch episode` (props `show`, `episode`) on every YouTube link, and `View show` (prop `show`) on show buttons, via `data-umami-event` attributes.
 
 ## Getting started
 
