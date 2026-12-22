@@ -10,7 +10,9 @@
     "sumitsourav_official": "Sumit Sourav",
     "Hoezaay": "Hoezaay",
     "Kullubaazi": "Aaditya Kulshreshth",
-    "agstandup": "Abijit Ganguly"
+    "agstandup": "Abijit Ganguly",
+    "taazaphool": "Pranav Sharma",
+    "rjkisnaa0": "RJ Kisna"
   },
   "creditAs": {
     "Jose Covaco": "Hoezaay"
@@ -89,6 +91,9 @@
     "Unpopular Opinions": {
       "include": "unpopular\\s*opinion",
       "channelId": "UCqFea1IRjaG374tRtGQigyg"
+    },
+    "Pitch Please": {
+      "include": "pitch\\s*please"
     }
   }
 }

@@ -6,10 +6,10 @@ import {prepareShows,searchEpisodes,latestEpisodes} from '../app/catalogue.ts';
 const readJson=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 const shows=prepareShows(await readJson('../app/shows.json'),await readJson('../app/guest-overrides.json'));
 
-test('Bassi returns the seven credited episodes across six shows, not every episode of those shows',()=>{
+test('Bassi returns the nine credited episodes across seven shows, not every episode of those shows',()=>{
   const results=searchEpisodes(shows,'Bassi');
-  assert.equal(results.length,7);
-  assert.equal(new Set(results.map(result=>result.show.name)).size,6);
+  assert.equal(results.length,9);
+  assert.equal(new Set(results.map(result=>result.show.name)).size,7);
   assert.ok(results.every(({episode})=>episode.guest.includes('Bassi')));
   assert.equal(new Set(results.map(({episode})=>episode.videoId)).size,results.length);
   assert.deepEqual(searchEpisodes(shows,'  bAsSi  '),results);
