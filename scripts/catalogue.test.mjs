@@ -58,7 +58,10 @@ test('carousel contains the latest listed public episode from every show, exclud
     assert.equal(show.episodes[index],episode);
     assert.ok(!episode.membersOnly);
   }
-  assert.equal(featured[0].episode.videoId,'NQ6gWHMvna8');
+  // The lead slide is the most recently published selection, whatever the weekly sync has added.
+  const dates=featured.map(({episode})=>Date.parse(episode.publishedAt)).filter(Number.isFinite);
+  assert.ok(dates.length>0);
+  assert.equal(Date.parse(featured[0].episode.publishedAt),Math.max(...dates));
 });
 
 test('dated selections appear newest first, with deterministic legacy fallback and no members-only shows',()=>{
