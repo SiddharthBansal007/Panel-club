@@ -5,6 +5,9 @@ export type Episode = {
   duration?: number;
   membersOnly?: boolean;
   live?: boolean;
+  special?: boolean;
+  season?: number;
+  number?: number;
   publishedAt?: string;
 };
 
@@ -14,6 +17,7 @@ export type Show = {
   category: string;
   description: string;
   episodes: Episode[];
+  numbering?: 'continue' | 'sequential';
   sourceUrl?: string;
   checkedAt?: string;
   coverVideoId: string;

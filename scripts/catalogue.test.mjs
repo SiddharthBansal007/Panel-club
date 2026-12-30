@@ -2,16 +2,23 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {prepareShows,searchEpisodes,latestEpisodes} from '../app/catalogue.ts';
+import {episodeLabel} from '../app/numbering.ts';
 
 const readJson=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 const shows=prepareShows(await readJson('../app/shows.json'),await readJson('../app/guest-overrides.json'));
 
-test('Bassi returns the nine credited episodes across seven shows, not every episode of those shows',()=>{
+// Expected results are derived from the catalogue, so these checks keep holding as the sync adds episodes.
+const allEpisodes=shows.flatMap(show=>show.episodes.map(episode=>({show,episode})));
+const creditedWith=name=>allEpisodes.filter(({episode})=>episode.guest.includes(name));
+const ids=list=>list.map(({episode})=>episode.videoId).sort();
+
+test('Bassi returns every episode crediting him, not every episode of those shows',()=>{
   const results=searchEpisodes(shows,'Bassi');
-  assert.equal(results.length,9);
-  assert.equal(new Set(results.map(result=>result.show.name)).size,7);
-  assert.ok(results.every(({episode})=>episode.guest.includes('Bassi')));
-  assert.equal(new Set(results.map(({episode})=>episode.videoId)).size,results.length);
+  const showsWithBassi=new Set(results.map(result=>result.show));
+  assert.ok(results.length>0);
+  assert.deepEqual(ids(results),ids(creditedWith('Bassi')));
+  assert.ok(showsWithBassi.size>1);
+  assert.ok(results.length<[...showsWithBassi].reduce((total,show)=>total+show.episodes.length,0));
   assert.deepEqual(searchEpisodes(shows,'  bAsSi  '),results);
 });
 
@@ -26,10 +33,10 @@ test('panelist search tolerates extra spaces, handles and multi-word names',()=>
 });
 
 test('category filters apply to home episode results',()=>{
-  const results=searchEpisodes(shows,'Bassi','Roasts');
-  assert.equal(results.length,1);
-  assert.equal(results[0].show.name,'Pretty Good Roast Show');
-  assert.equal(searchEpisodes(shows,'Bassi','Advice & banter').length,0);
+  for(const category of new Set(shows.map(show=>show.category)))
+    assert.deepEqual(ids(searchEpisodes(shows,'Bassi',category)),ids(creditedWith('Bassi').filter(({show})=>show.category===category)));
+  assert.ok(searchEpisodes(shows,'Bassi','Roasts').length>0);
+  assert.deepEqual(searchEpisodes(shows,'Bassi','No such category'),[]);
 });
 
 test('show and host searches still find episodes; empty and unknown queries have no results',()=>{
@@ -76,4 +83,17 @@ test('dated selections appear newest first, with deterministic legacy fallback a
   ];
   assert.deepEqual(latestEpisodes(input).map(result=>result.show.name),['Newer','Older','Legacy']);
   assert.deepEqual(latestEpisodes([]),[]);
+});
+
+const labels=(numbering,episodes)=>{
+  const show={...shows[0],name:'Any show',numbering,episodes:episodes.map((episode,index)=>({guest:'Guest',videoId:String(index),...(typeof episode==='string'?{title:episode}:episode)}))};
+  return show.episodes.map((_,index)=>episodeLabel(show,index));
+};
+
+test('episode labels follow titles, then the numbering mode, with per-episode corrections',()=>{
+  assert.deepEqual(labels(undefined,['Show S1 EP 1','Show S1 Finale','Show S2E1','Untagged']),['S1 · EP 01','S1 · FINALE','S2 · EP 01','EP 04']);
+  assert.deepEqual(labels('continue',['S1 PREMIER','Untitled','S2 Ep 1','Untitled']),['S1 · EP 01','S1 · EP 02','S2 · EP 01','S2 · EP 02']);
+  assert.deepEqual(labels('sequential',['Ep 9','Any',{title:'Live',special:true},{title:'Any',live:true}]),['EP 01','EP 02','LIVE SPECIAL','EP 03 · LIVE']);
+  assert.deepEqual(labels('sequential',['Any','Any',{title:'New format',season:2},'Any']),['S1 · EP 01','S1 · EP 02','S2 · EP 01','S2 · EP 02']);
+  assert.deepEqual(labels('continue',[{title:'Wrong Ep2',number:6},'Next']),['EP 06','EP 07']);
 });

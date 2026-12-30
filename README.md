@@ -37,7 +37,11 @@ The dev server runs at `http://127.0.0.1:3000`.
 
 Show and episode data lives in `app/shows.json` with optional guest overrides in `app/guest-overrides.json`. The catalogue is validated before every build.
 
-Episodes can carry optional flags: `membersOnly: true` for channel-member extras and `live: true` for episodes recorded in front of a live audience (shown as `EP 35 · LIVE`). The sync never sets `live`, so add it by hand when a new episode is a live show — e.g. Spender Bender marks live episodes with a "LIVE" badge on the thumbnail. Episode labels come from the title, with per-show numbering overrides in `episodeInfo` in `app/page.tsx` (e.g. Spender Bender follows its own thumbnail numbering, which skips three early live specials).
+Episodes can carry optional flags: `membersOnly: true` for channel-member extras and `live: true` for episodes recorded in front of a live audience (shown as `EP 35 · LIVE`). The sync never sets `live`, so add it by hand when a new episode is a live show — e.g. Spender Bender marks live episodes with a "LIVE" badge on the thumbnail. Episode labels come from the title (see `app/numbering.ts`). When titles are not enough, correct them in `app/shows.json`:
+
+- `numbering` on a show: `"continue"` carries on from the previous episode when a title has no number; `"sequential"` always carries on and ignores numbers in titles (e.g. Spender Bender, which follows its thumbnail numbering).
+- `season` and `number` on an episode override its title; set `season` on the first episode of an untitled season and later ones follow.
+- `special: true` marks an episode the show leaves out of its count (shown as `LIVE SPECIAL`).
 
 The carousel uses the last public episode in each show's catalogue (episodes are stored oldest to newest). New synced episodes retain YouTube's `publishedAt` date; dated selections appear newest first, followed by legacy selections in show order. Older entries have no upload dates, so the carousel describes them as the latest **listed** episodes rather than claiming a global release order.
 
@@ -48,7 +52,7 @@ Run the home discovery regression checks with `node --experimental-strip-types -
 
 ## Automation
 
-The [`Sync episodes`](.github/workflows/sync-episodes.yml) workflow runs every Monday and can be started manually. It reads each show's YouTube channel/playlist RSS feed, appends new episodes to `app/shows.json`, validates and builds the site, then commits to `main` so Vercel deploys the update.
+The [`Sync episodes`](.github/workflows/sync-episodes.yml) workflow runs every day and can be started manually. It reads each show's YouTube channel/playlist RSS feed, appends new episodes to `app/shows.json`, validates and builds the site, then commits to `main` so Vercel deploys the update.
 
 Per-show sync rules live in `scripts/sync-config.json`:
 
@@ -56,4 +60,4 @@ Per-show sync rules live in `scripts/sync-config.json`:
 - `exclude` — global pattern that skips bonus clips, behind-the-scenes and compilations.
 - `minDurationSeconds` — skips Shorts and trailers.
 
-New episodes get guest/panelist credits from the title and description. Anything the script cannot credit falls back to the host and is listed as a warning in the workflow run summary.
+New episodes get guest/panelist credits from the title and description. If YouTube refuses the `YOUTUBE_API_KEY` secret (expired key, used-up quota), the run fails with YouTube's reason. Anything the script cannot credit falls back to the host and is listed as a warning in the workflow run summary.

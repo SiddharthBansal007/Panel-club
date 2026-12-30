@@ -26,10 +26,17 @@ async function fetchText(url){
  for(let attempt=1;attempt<=3;attempt++){
   try{
    const response=await fetch(url,{headers:{'User-Agent':userAgent,'Accept-Language':'en-US,en;q=0.9',Cookie:'CONSENT=YES+cb'},signal:AbortSignal.timeout(20000)});
-   if(!response.ok)throw new Error(`HTTP ${response.status}`);
+   if(!response.ok){
+    const error=new Error(`HTTP ${response.status}`);
+    error.status=response.status;
+    // Google APIs explain the refusal in the JSON body ("API key expired", "quota exceeded").
+    if(url.includes('googleapis.com'))error.reason=await response.json().then(body=>body.error?.message,()=>undefined);
+    throw error;
+   }
    return await response.text();
   }catch(error){
    lastError=error;
+   if([400,401,403].includes(error.status))break;
    if(attempt<3)await new Promise(resolve=>setTimeout(resolve,attempt*1500));
   }
  }
@@ -79,7 +86,14 @@ async function fetchVideoMetaApi(videoId){
  const url=`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,status&id=${videoId}&key=${apiKey}`;
  let data;
  try{data=JSON.parse(await fetchText(url));}
- catch(error){throw new Error(`YouTube API: ${error.message}`);}
+ catch(error){
+  // A rejected key or used-up quota fails every lookup, so stop the run instead of reporting each video as unavailable.
+  if([400,401,403].includes(error.status)){
+   console.error(`Episode sync failed: YouTube API refused the request (${error.message}: ${error.reason??'no reason given'}). Check the YOUTUBE_API_KEY secret.`);
+   process.exit(1);
+  }
+  throw new Error(`YouTube API: ${error.message}`);
+ }
  const item=data.items?.[0];
  if(!item)throw new Error('NOT_FOUND');
  if(item.status?.privacyStatus!=='public')throw new Error(item.status?.privacyStatus?.toUpperCase()||'UNKNOWN');
@@ -229,6 +243,8 @@ async function extractGuests({title,description,host}){
    const candidate=token.replace(/[.!?:;]+$/,'').trim();
    if(!candidate||junkWords.test(candidate))continue;
    if(/[0-9]/.test(candidate)||!/^[A-Z]/.test(candidate)||candidate.length>40)continue;
+   // "ft. Just Us | Show Name #tag" means the hosts alone: hashtags and "us" are not people.
+   if(candidate.includes('#')||/^(?:just )?us\b/i.test(candidate))continue;
    // One-word names ("Orry") only from the title, and not when it is just a known person's first or last name ("Vivek", "Hussain").
    if(!candidate.includes(' ')&&(line!==title||!/^[A-Z][a-z]{3,}$/.test(candidate)||knownKeys.some(key=>key!==personKey(candidate)&&(key.startsWith(personKey(candidate))||key.endsWith(personKey(candidate))))))continue;
    const index=positionOf(candidate);

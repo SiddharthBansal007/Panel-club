@@ -5,61 +5,14 @@ import showsData from './shows.json';
 import guestOverridesData from './guest-overrides.json';
 import VideoThumbnail from './video-thumbnail';
 import {prepareShows,searchEpisodes,latestEpisodes,type Show,type EpisodeResult} from './catalogue';
+import {bonusEpisode,episodeLabel,showSeasons} from './numbering';
 
 const shows=prepareShows(showsData as Show[],guestOverridesData);
 const spotlightEpisodes=latestEpisodes(shows);
-const categories=['All shows','Panel shows','Game shows','Roasts','Advice & banter'];
-const episodeWords:Record<string,number>={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
-const padEpisode=(value:number)=>String(value).padStart(2,'0');
-function episodeInfo(show:string,title:string,index:number){
- const seasonMatch=title.match(/S(?:EASON)?\s*0?(\d+)(?=\s|[.\-|]|EP)/i);
- const episodeMatch=title.match(/EP(?:ISODE)?\.?\s*0?(\d+)/i);
- const wordMatch=title.match(/episode\s+(one|two|three|four|five|six|seven|eight|nine|ten)\b/i);
- const partMatch=title.match(/\bP(?:ART|T)?\s*[-.]?\s*\(?(\d+)/i);
- const sxeMatch=title.match(/\bS(\d+)\s*-?\s*E(\d+)\b/i);
- let season=sxeMatch?Number(sxeMatch[1]):seasonMatch?Number(seasonMatch[1]):undefined;
- let episode=sxeMatch?Number(sxeMatch[2]):episodeMatch?Number(episodeMatch[1]):wordMatch?episodeWords[wordMatch[1].toLowerCase()]:undefined;
- if(show==='Relationshit Advice'&&index<28){if(index<6){season=1;episode=index+1}else if(index<16){season=2;episode=index-5}else if(index<21){season=3;episode=index-15}else{season=4;episode=index-20}}
- if(show==='The General Fun Game Show'){if(index<9){season=1}else if(index<17){season=2}else{season=3}if(!episode&&!/finale/i.test(title))episode=index<9?index+1:index<17?index-8:index-16}
- if(show==='Lie Hard'){season=index<10?1:index<16?2:3;if(!episode)episode=index<10?index+1:index<16?index-9:index-15}
- if(show==='Akal ke Ghode'){season=index<14?1:2;episode=index<14?episode??index+1:index-13}
- if(show==='Unpopular Opinions'){if(index<17){season=1;episode=index+1}else if(!season){season=2;episode=1}}
- // Spender Bender's own numbering (shown on its thumbnails) counts most live shows but skips three early live specials.
- let special=false;
- if(show==='Spender Bender'){const specials=[24,25,47];season=undefined;special=specials.includes(index);episode=special?undefined:index+1-specials.filter(i=>i<index).length}
- if(/premier/i.test(title)&&!episode)episode=1;
- return {season,episode,special,part:partMatch?Number(partMatch[1]):undefined,finale:/finale/i.test(title)};
-}
-// One season per episode. An untagged episode before a show's last tagged one belongs to the season before it (Season 1 at
-// the start); untagged episodes after it (e.g. Relationshit Advice's weekly uploads after S4) stay seasonless.
-function showSeasons(show:Show){
- const raw=show.episodes.map((episode,index)=>episode.membersOnly?undefined:episodeInfo(show.name,episode.title,index).season);
- let last=-1;
- raw.forEach((season,index)=>{if(season)last=index});
- let current=1;
- return raw.map((season,index)=>show.episodes[index].membersOnly||index>last?undefined:current=season??current);
-}
-const bonusEpisode=(title:string)=>title.match(/bonus\s*ep(?:isode)?\.?\s*0?(\d+)/i);
+// Familiar categories first; any new category in shows.json gets a filter automatically.
+const categories=[...new Set(['All shows','Panel shows','Game shows','Roasts','Advice & banter',...shows.map(show=>show.category)])];
 // Public bonus episodes get their own "Season N Bonus" tab; this offset keeps their group ids apart from plain season numbers.
 const BONUS_GROUP=1000;
-function episodeLabel(show:Show,index:number){
- const {title,membersOnly}=show.episodes[index];
- const bonus=bonusEpisode(title);
- if(membersOnly){
-  const kind=bonus?`BONUS EP ${padEpisode(Number(bonus[1]))}`:/\bbts\b|behind the scenes/i.test(title)?'BTS':/bonus clip/i.test(title)?'BONUS CLIP':'';
-  return kind?`MEMBERS ONLY · ${kind}`:'MEMBERS ONLY';
- }
- const {episode,special,part,finale}=episodeInfo(show.name,show.episodes[index].title,index);
- const season=showSeasons(show)[index];
- const prefix=season?`S${season} · `:'';
- // Bonus episodes that went public (e.g. Latent S2 Bonus EPs) keep their own numbering instead of clashing with EP 01.
- if(bonus)return `${prefix}BONUS EP ${padEpisode(Number(bonus[1]))}`;
- const partText=part?` · PT ${padEpisode(part)}`:'';
- if(special)return `${prefix}LIVE SPECIAL${partText}`;
- const liveText=show.episodes[index].live?' · LIVE':'';
- if(finale&&!episode)return `${prefix}FINALE${partText}${liveText}`;
- return `${prefix}EP ${padEpisode(episode??index+1)}${partText}${liveText}`;
-}
 export default function Home(){
  const [query,setQuery]=useState('');const [episodeQuery,setEpisodeQuery]=useState('');const [season,setSeason]=useState<number|null>(null);const [category,setCategory]=useState('All shows');const [selected,setSelected]=useState<Show|null>(null);const [spotlightIndex,setSpotlightIndex]=useState(0);const dialog=useRef<HTMLDialogElement>(null);
  const normalizedQuery=query.trim().toLowerCase();
@@ -69,7 +22,7 @@ export default function Home(){
  const normalizedEpisodeQuery=episodeQuery.trim().toLowerCase();
  const episodeSeasons=selected?showSeasons(selected):[];
  const seasons=[...new Set(episodeSeasons.filter((value):value is number=>!!value))];
- const episodeGroups=selected?selected.episodes.map((episode,index)=>episode.membersOnly?-1:episodeSeasons[index]&&bonusEpisode(episode.title)?BONUS_GROUP+episodeSeasons[index]!:episodeSeasons[index]??0):[];
+ const episodeGroups=selected?selected.episodes.map((episode,index)=>episode.membersOnly?-1:episodeSeasons[index]&&bonusEpisode(episode.title)!==undefined?BONUS_GROUP+episodeSeasons[index]!:episodeSeasons[index]??0):[];
  const bonusSeasons=[...new Set(episodeGroups.filter(value=>value>BONUS_GROUP))];
  const otherCount=episodeGroups.filter(value=>value===0).length;
  const membersCount=episodeGroups.filter(value=>value===-1).length;

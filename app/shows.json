@@ -89,7 +89,7 @@
     "description": "",
     "coverVideoId": "eHTXQW58WhA",
     "sourceUrl": "https://www.youtube.com/@SamayRainaOfficial/videos",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": "Season 1 is no longer public on the official channel. The cover is Season 2, Episode 1."
   },
   {
@@ -167,7 +167,7 @@
     "description": "",
     "coverVideoId": "U-SuiWkRAlo",
     "sourceUrl": "https://www.youtube.com/playlist?list=PLFcSwHXxax7w8MCFdrS3MsTbhb6xvd9aH",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": "Season 1, Episode 5 is unavailable on the official channel."
   },
   {
@@ -256,7 +256,8 @@
         "title": "RelationSH!T Advice Ft. Aakash Mehta, Shreeja & Sonali Thakker",
         "videoId": "YPdLM4NV5L4",
         "guest": "",
-        "duration": 2602
+        "duration": 2602,
+        "number": 8
       },
       {
         "title": "RelationSH!T Advice ft. Ramya, Neville & Shridhar V | S02Ep09",
@@ -268,7 +269,8 @@
         "title": "RelationSh!t Advice Ft. Biswa, Akaash Singh & Mallika Dua",
         "videoId": "X1eFjcIrilU",
         "guest": "",
-        "duration": 1814
+        "duration": 1814,
+        "number": 10
       },
       {
         "title": "RelationShit Advice Ft. @ShreejaChaturvedi @SumairaShaikh @siddharthdudeja | S3 Ep 1",
@@ -280,7 +282,8 @@
         "title": "RelationShit Advice ft @thebanat @KautukSrivastavaIsHere & Pavitra Shetty",
         "videoId": "-eYJV5g2sg8",
         "guest": "",
-        "duration": 2924
+        "duration": 2924,
+        "number": 2
       },
       {
         "title": "RelationSh!t Advice ft. @KuchBhiMehta @ThatsSoViraj & @sonalithakkercomedy | S3Ep3",
@@ -292,7 +295,8 @@
         "title": "RelationSh!t Advice ft. @RahulSubramanianUnofficial @jeeyadhadkdhadk @MikhailAlmeida",
         "videoId": "ZWIpScBqIko",
         "guest": "",
-        "duration": 1609
+        "duration": 1609,
+        "number": 4
       },
       {
         "title": "RelationSh!t Advice ft. @sakshi_shivdasani @SurbhiBagga @Officiallysane | S3Ep5",
@@ -310,13 +314,15 @@
         "title": "RelationShi!t Advice Ft. @uroojashfaq9701 @ShashwatMaheshwari & Aakash Shah",
         "videoId": "3bbhne11QbE",
         "guest": "",
-        "duration": 1904
+        "duration": 1904,
+        "number": 2
       },
       {
         "title": "RelationShit Advice Ft. Ahsaas Channa @thebanat @NavinNoronha",
         "videoId": "Y62PYAfsq9o",
         "guest": "",
-        "duration": 2375
+        "duration": 2375,
+        "number": 3
       },
       {
         "title": "RelationSh!t Advice Ft. @PrashastiSinghStandup @neville_shah & Urjita Wani | S4ep4",
@@ -328,13 +334,15 @@
         "title": "RelationSh!t Advice Ft. @GursimranKhamba @AnirbanDasgupta5 & @pavitrashettycomedy",
         "videoId": "OUYO5O9tNIk",
         "guest": "",
-        "duration": 2227
+        "duration": 2227,
+        "number": 5
       },
       {
         "title": "RelationSh!t Advice ft @beerbiceps @SurbhiBagga & @ExDeeAnas",
         "videoId": "OwLv79NwvxE",
         "guest": "",
-        "duration": 1971
+        "duration": 1971,
+        "number": 6
       },
       {
         "title": "RelationSh!t Advice ft @Hoezaay @sejbhat & @KunalRao |Season4 Ep7",
@@ -888,18 +896,32 @@
         "guest": "Sakshi Shivdasani, Shamik Chakrabarti, Daahab Chishti, Tarang Hardikar",
         "publishedAt": "2026-12-10T12:26:52.000Z",
         "duration": 3019
+      },
+      {
+        "title": "She cast a spell on him?! | Relationsh!t Advice ft. Imran Khan, Gurfateh Pirzada, Sakshi & Shreeja",
+        "videoId": "3bJQ0ARMLHI",
+        "guest": "Imran Khan, Gurfateh Pirzada, Sakshi Shivdasani, Shreeja Chaturvedi",
+        "publishedAt": "2026-12-24T12:27:32.000Z",
+        "duration": 3499
       }
     ],
     "category": "Advice & banter",
     "description": "",
     "coverVideoId": "PAweiRjZl0A",
     "sourceUrl": "https://www.youtube.com/playlist?list=PLAr07-SQ7BDaCjuLBxHPlaFy1kFJe5ad-",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
     "name": "The General Fun Game Show",
     "host": "Kaneez Surka",
+    "category": "Game shows",
+    "description": "",
+    "coverVideoId": "gd8Ov_4IgkY",
+    "sourceUrl": "https://www.youtube.com/@kaneezsurka007/videos",
+    "checkedAt": "30 Dec 2026",
+    "availabilityNote": "",
+    "numbering": "continue",
     "episodes": [
       {
         "title": "TGFGS S1 PREMIER with Kaneez Surka Feat. Kanan Gill, Radhika Vaz and Rahul Subramanian",
@@ -1039,14 +1061,15 @@
         "guest": "Aaditya Kulshreshth, Gurleen Pannu, Kareema Barry",
         "publishedAt": "2026-11-30T12:30:07.000Z",
         "duration": 3396
+      },
+      {
+        "title": "The General Fun Game Show - S3 | EP 7 | ft. Cyrus Broacha, Shenaz Treasury, Cyrus Sahukar",
+        "videoId": "dwY_3MYckxs",
+        "guest": "Cyrus Broacha, Shenaz Treasury, Cyrus Sahukar",
+        "publishedAt": "2026-12-27T12:30:08.000Z",
+        "duration": 2856
       }
-    ],
-    "category": "Game shows",
-    "description": "",
-    "coverVideoId": "gd8Ov_4IgkY",
-    "sourceUrl": "https://www.youtube.com/@kaneezsurka007/videos",
-    "checkedAt": "19 Dec 2026",
-    "availabilityNote": ""
+    ]
   },
   {
     "name": "Who Let the Drunks Out",
@@ -1087,7 +1110,7 @@
     "description": "",
     "coverVideoId": "SecoaC9RNOk",
     "sourceUrl": "https://www.youtube.com/@swatisachdeva95/videos",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
@@ -1196,18 +1219,32 @@
         "guest": "Pavitra Shetty, Shreya Priyam Roy",
         "publishedAt": "2026-12-12T13:33:06.000Z",
         "duration": 4744
+      },
+      {
+        "title": "Judge Me If You Can Ep.18 ft @ChiragPanjwani @VivekSamtani",
+        "videoId": "wB13-k5x5v8",
+        "guest": "Chirag Panjwani, Vivek Samtani",
+        "publishedAt": "2026-12-26T06:52:57.000Z",
+        "duration": 5250
       }
     ],
     "category": "Panel shows",
     "description": "",
     "coverVideoId": "1IA3p5NTwo8",
     "sourceUrl": "https://www.youtube.com/playlist?list=PLFcSwHXxax7znCdpd0C6mGuJty_9NqRrg",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
     "name": "Lie Hard",
     "host": "Gaurav Kapoor",
+    "category": "Game shows",
+    "description": "",
+    "coverVideoId": "auWx4Knoap4",
+    "sourceUrl": "https://www.youtube.com/@GauravKapoor/videos",
+    "checkedAt": "30 Dec 2026",
+    "availabilityNote": "",
+    "numbering": "continue",
     "episodes": [
       {
         "title": "LIE HARD Ep. 1 ft @raviguptacomedy @ashishsolanki_1 @pannugurleen @ChiragPanjwani",
@@ -1248,7 +1285,7 @@
       {
         "title": "LIE HARD Ep. 7 ft. @Azeem Banatwalla @Atul Khatri @Sapan Verma @Angad Ranyal",
         "videoId": "PQ4BgXju6LQ",
-        "guest": "Azeem Banatwalla, Atul Khatri, Sapan Verma, Angad Ranyal",
+        "guest": "Azeem Banatwalla, Atul Khatri, Sapan Verma, Angad Singh Ranyal",
         "duration": 4505
       },
       {
@@ -1338,17 +1375,11 @@
       {
         "title": "LIE HARD Ep22 ft @TheRahulDua @chaubeypratyush @JaspreetSinghComedy @angadsinghranyal",
         "videoId": "0xLwxr58muk",
-        "guest": "Angad Ranyal, Jaspreet Singh, Rahul Dua, Pratyush Chaubey, Angad Singh Ranyal",
+        "guest": "Rahul Dua, Pratyush Chaubey, Jaspreet Singh, Angad Singh Ranyal",
         "publishedAt": "2026-12-17T14:00:09.000Z",
         "duration": 5127
       }
-    ],
-    "category": "Game shows",
-    "description": "",
-    "coverVideoId": "auWx4Knoap4",
-    "sourceUrl": "https://www.youtube.com/@GauravKapoor/videos",
-    "checkedAt": "19 Dec 2026",
-    "availabilityNote": ""
+    ]
   },
   {
     "name": "The Nation Wants to Guess",
@@ -1457,13 +1488,20 @@
         "guest": "Onkar Yadav, Kaustubh Agarwal, Kushagra Srivastava",
         "publishedAt": "2026-12-13T06:30:10.000Z",
         "duration": 4643
+      },
+      {
+        "title": "Nation Wants To Guess S2 | EP5 ft @shamikchakrabarti @ChiragPanjwani @gauthamgovindan",
+        "videoId": "UV2Snxf6lGI",
+        "guest": "Shamik Chakrabarti, Chirag Panjwani, Gautham Govindan",
+        "publishedAt": "2026-12-27T06:30:08.000Z",
+        "duration": 5344
       }
     ],
     "category": "Game shows",
     "description": "",
     "coverVideoId": "_3UvCy7FMTg",
     "sourceUrl": "https://www.youtube.com/playlist?list=PLE373mmtt1H0",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
@@ -1685,13 +1723,20 @@
         "videoId": "L4rameBnAOE",
         "guest": "Rahul Subramanian",
         "duration": 7582
+      },
+      {
+        "title": "NEW EP! MADHUR MODEL | EP 29 | Stand Up Comedy ft. @Agovindmenon @pavitrashettycomedy @madhurvirli",
+        "videoId": "Mg4d7zLllVk",
+        "guest": "Govind Menon, Pavitra Shetty",
+        "publishedAt": "2026-12-23T15:32:39.000Z",
+        "duration": 10275
       }
     ],
     "category": "Panel shows",
     "description": "",
     "coverVideoId": "rLP3zOb5hRE",
     "sourceUrl": "https://www.youtube.com/playlist?list=PL1aP2I5Dch-B3Wm5wbSKJRV_UYcqnYum_",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
@@ -1958,13 +2003,27 @@
         "guest": "Kushagra Srivastava, Rohit Singh",
         "publishedAt": "2026-12-14T13:47:41.000Z",
         "duration": 5331
+      },
+      {
+        "title": "Andha Pyaar | Poetry edition ft. @ComicKaustubhAgarwal @Rawhitsingh Ruchika and Vivek Samtani",
+        "videoId": "R1V887exSuY",
+        "guest": "Ruchika, Rohit Singh",
+        "publishedAt": "2026-12-23T11:50:29.000Z",
+        "duration": 3902
+      },
+      {
+        "title": "Merry Christmas ANDHA PYAAR special ft. @ComicKaustubhAgarwal @Rawhitsingh @boi_onkar & Vivek",
+        "videoId": "IFLavOXa8Vw",
+        "guest": "Rohit Singh, Onkar Yadav, Gaurav Kapoor, Gaurav Gupta",
+        "publishedAt": "2026-12-26T14:38:03.000Z",
+        "duration": 4619
       }
     ],
     "category": "Panel shows",
     "description": "",
     "coverVideoId": "mrQ6X1dCrac",
     "sourceUrl": "https://www.youtube.com/@VivekSamtani/videos",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
@@ -2036,7 +2095,7 @@
     "description": "",
     "coverVideoId": "sCizCkJqw2I",
     "sourceUrl": "https://www.youtube.com/playlist?list=PLHl04AX7TBivqNrx3LmDP4joMFzInDvy9",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
@@ -2108,18 +2167,32 @@
         "videoId": "QEPTedAelEk",
         "guest": "Tushar Basra, Shubham Pujari",
         "duration": 2961
+      },
+      {
+        "title": "Quit Your Passion | KEEP IT KAAM | Episode 12 ft. @RaunaqRajani",
+        "videoId": "MR5W9NgMtxY",
+        "guest": "Raunaq Rajani",
+        "publishedAt": "2026-12-20T05:19:31.000Z",
+        "duration": 4917
       }
     ],
     "category": "Advice & banter",
     "description": "",
     "coverVideoId": "aJbx2ix3D0I",
     "sourceUrl": "https://www.youtube.com/playlist?list=PLcvTnbGlgsGWrg1BydGm-qZE5NsQ5coIk",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
     "name": "Akal ke Ghode",
     "host": "Kaustubh Agarwal",
+    "category": "Game shows",
+    "description": "",
+    "coverVideoId": "5adcyKG41gY",
+    "sourceUrl": "https://www.youtube.com/@ComicKaustubhAgarwal/videos",
+    "checkedAt": "30 Dec 2026",
+    "availabilityNote": "",
+    "numbering": "sequential",
     "episodes": [
       {
         "title": "Akal ke Ghode | Ep 01 ft. @RajatSood @ashishsolanki_1 @Rawhitsingh",
@@ -2209,7 +2282,8 @@
         "title": "Akal Ke Ghode | Battle Edition | Swati & Rohit VS Shreya & Kushagra",
         "videoId": "s6Y0gVX1rwY",
         "guest": "Swati Sachdeva, Rohit Singh, Shreya Priyam Roy, Kushagra Srivastava",
-        "duration": 3878
+        "duration": 3878,
+        "season": 2
       },
       {
         "title": "Akal Ke Ghode | Battle Edition | Gaurav Kapoor, Pratyush, Abijit & Nitin.",
@@ -2230,14 +2304,15 @@
         "guest": "Rohit Singh, Vidit Sharma, Shashi Dhiman, Harman Preet Singh",
         "publishedAt": "2026-12-18T12:30:01.000Z",
         "duration": 3687
+      },
+      {
+        "title": "Akal Ke Ghode | Battle Edition | @kushagrasrivastavaa @VivekSamtani @boi_onkar @RajatSood",
+        "videoId": "jSU9Ai9YD54",
+        "guest": "Kushagra Srivastava, Vivek Samtani, Onkar Yadav, Rajat Sood",
+        "publishedAt": "2026-12-26T11:11:36.000Z",
+        "duration": 4330
       }
-    ],
-    "category": "Game shows",
-    "description": "",
-    "coverVideoId": "5adcyKG41gY",
-    "sourceUrl": "https://www.youtube.com/@ComicKaustubhAgarwal/videos",
-    "checkedAt": "19 Dec 2026",
-    "availabilityNote": ""
+    ]
   },
   {
     "name": "Loose Emotions",
@@ -2382,13 +2457,20 @@
         "guest": "Gaurav Kapoor",
         "publishedAt": "2026-12-14T13:30:04.000Z",
         "duration": 2383
+      },
+      {
+        "title": "Loose Emotions EP 24| Stand Up Comedy | ft.@VivekSamtani @ComicKaustubhAgarwal & Vidit Sharma",
+        "videoId": "eD5qwQSApWA",
+        "guest": "Vivek Samtani",
+        "publishedAt": "2026-12-24T13:30:03.000Z",
+        "duration": 3526
       }
     ],
     "category": "Advice & banter",
     "description": "",
     "coverVideoId": "1MleTY0uFsU",
     "sourceUrl": "https://www.youtube.com/@viditsharmaaa/videos",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
@@ -2483,7 +2565,7 @@
       }
     ],
     "sourceUrl": "https://www.youtube.com/playlist?list=PLXdIy-dw1BNtUgad3TVU_ycuH9UY6ZdCb",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "coverVideoId": "Bgpji_zyHPE",
     "availabilityNote": ""
   },
@@ -2514,7 +2596,7 @@
     "description": "",
     "coverVideoId": "PMWMprq0oJc",
     "sourceUrl": "https://www.youtube.com/@deveshdixit2347/videos",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
@@ -2611,7 +2693,7 @@
     "description": "",
     "coverVideoId": "tAQCMFjqTm4",
     "sourceUrl": "https://www.youtube.com/@ManharSethOfficial/videos",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
@@ -2641,7 +2723,7 @@
     "description": "",
     "coverVideoId": "RieKWodQgVQ",
     "sourceUrl": "https://www.youtube.com/@Harshgujral/videos",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
@@ -2737,7 +2819,7 @@
     "description": "",
     "coverVideoId": "M05z23YBRFo",
     "sourceUrl": "https://www.youtube.com/@sapanv/videos",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
@@ -2798,12 +2880,19 @@
     "description": "",
     "coverVideoId": "XggbvD30voM",
     "sourceUrl": "https://www.youtube.com/@BoardGameHour/videos",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
     "name": "Spender Bender",
     "host": "Govind Menon & Hoshang Maini",
+    "category": "Advice & banter",
+    "description": "",
+    "coverVideoId": "XVsNmNxSPuc",
+    "sourceUrl": "https://www.youtube.com/@SpenderBender/videos",
+    "checkedAt": "30 Dec 2026",
+    "availabilityNote": "",
+    "numbering": "sequential",
     "episodes": [
       {
         "title": "Let The Bad Spending Begin! | Ep 01 | Spender Bender | Govind Menon & Hoshang Maini",
@@ -2979,7 +3068,8 @@
         "guest": "Hoezaay",
         "publishedAt": "2025-03-10T12:45:43.000Z",
         "duration": 3619,
-        "live": true
+        "live": true,
+        "special": true
       },
       {
         "title": "Spender Bender ft Shaad Shafi, Niveditha Prakasam & Their Gentlemanly Clothes Hangers #comedypodcast",
@@ -2987,7 +3077,8 @@
         "guest": "Shaad Shafi, Niveditha Prakasam",
         "publishedAt": "2025-03-16T12:30:31.000Z",
         "duration": 2838,
-        "live": true
+        "live": true,
+        "special": true
       },
       {
         "title": "They Gifted Him WHAT For His Wedding? | Ep. 25 | Spender Bender",
@@ -3148,7 +3239,8 @@
         "guest": "Peeyush Kumar, Gokul Kumar",
         "publishedAt": "2026-01-30T14:30:00.000Z",
         "duration": 4051,
-        "live": true
+        "live": true,
+        "special": true
       },
       {
         "title": "The King of Bathrobes ft. Anuj Gupta | Anuj.MP4 | #SpenderBender #moneypodcast #comedypodcast",
@@ -3306,14 +3398,15 @@
         "publishedAt": "2026-11-30T13:30:16.000Z",
         "duration": 3958,
         "live": true
+      },
+      {
+        "title": "Gym Boy vs Gym Prices ft. Just Us | Spender Bender #comedypodcast",
+        "videoId": "wsaxiClU2tI",
+        "guest": "Antariksh Takkar",
+        "publishedAt": "2026-12-27T15:00:21.000Z",
+        "duration": 4730
       }
-    ],
-    "category": "Advice & banter",
-    "description": "",
-    "coverVideoId": "XVsNmNxSPuc",
-    "sourceUrl": "https://www.youtube.com/@SpenderBender/videos",
-    "checkedAt": "19 Dec 2026",
-    "availabilityNote": ""
+    ]
   },
   {
     "name": "Down To Fun",
@@ -3345,7 +3438,7 @@
     "description": "",
     "coverVideoId": "CZpIfX75LGE",
     "sourceUrl": "https://www.youtube.com/@pavitrashettycomedy/videos",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
@@ -3392,12 +3485,19 @@
     "description": "",
     "coverVideoId": "SLJb6zvPfqw",
     "sourceUrl": "https://www.youtube.com/@InderSahani/videos",
-    "checkedAt": "19 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {
     "name": "Unpopular Opinions",
     "host": "Sahil Shah",
+    "category": "Panel shows",
+    "description": "",
+    "coverVideoId": "2ce3oLxpX70",
+    "sourceUrl": "https://www.youtube.com/@SahilShahcomedy/videos",
+    "checkedAt": "30 Dec 2026",
+    "availabilityNote": "",
+    "numbering": "continue",
     "episodes": [
       {
         "title": "Solo Trips are OVERRATED! - Unpopular Opinions Ep1 ft @RaunaqRajani and @pshettypersonal",
@@ -3439,63 +3539,72 @@
         "videoId": "xi19j3ReTWQ",
         "guest": "Abish Mathew, Sonali Thakker",
         "publishedAt": "2023-11-03T12:30:37.000Z",
-        "duration": 1500
+        "duration": 1500,
+        "number": 6
       },
       {
         "title": "DELHI IS BETTER THAN MUMBAI! #unpopularOpinions Ep 3 ft @abish and Sonali Thakker",
         "videoId": "TWQh7GdtExk",
         "guest": "Abish Mathew, Sonali Thakker",
         "publishedAt": "2023-11-11T07:00:20.000Z",
-        "duration": 1644
+        "duration": 1644,
+        "number": 7
       },
       {
         "title": "MAGGI IS AN AVERAGE NOODLE - Unpopular Opinions Ep 3 ft @sapanv @ShreejaChaturvedi",
         "videoId": "weF3Decq3Eg",
         "guest": "Sapan Verma, Shreeja Chaturvedi",
         "publishedAt": "2023-11-26T07:00:31.000Z",
-        "duration": 779
+        "duration": 779,
+        "number": 8
       },
       {
         "title": "AI IS FUNNIER THAN COMEDIANS! #unpopularopinions ep 4 ft @sapanv and @ShreejaChaturvedi",
         "videoId": "QatyHKIMHtU",
         "guest": "Sapan Verma, Shreeja Chaturvedi",
         "publishedAt": "2023-12-03T07:05:32.000Z",
-        "duration": 1070
+        "duration": 1070,
+        "number": 9
       },
       {
         "title": "MUSIC CONCERTS ARE THE WORST! #unpopularopinions Ep 4 ft @Hoezaay and @CyrilDAbs",
         "videoId": "MQw4tdPDU8o",
         "guest": "Hoezaay, Cyril D'Abs",
         "publishedAt": "2023-12-17T07:00:12.000Z",
-        "duration": 1325
+        "duration": 1325,
+        "number": 10
       },
       {
         "title": "INDIAN CHILDREN ARE THE WORST! Unpopular Opinions Ep 7 ft @Hoezaay and @CyrilDAbs",
         "videoId": "Rt4VFZs9fRY",
         "guest": "Hoezaay, Cyril D'Abs",
         "publishedAt": "2023-12-23T07:00:17.000Z",
-        "duration": 1351
+        "duration": 1351,
+        "number": 11
       },
       {
         "title": "CATS SUCK! -  Unpopular Opinions Ep 8 ft @Aadar & @KautukSrivastavaIsHere",
         "videoId": "jrU8jvAQz-U",
         "guest": "Aadar Malik, Kautuk Srivastava",
         "publishedAt": "2024-10-29T07:00:24.000Z",
-        "duration": 1517
+        "duration": 1517,
+        "number": 12
       },
       {
         "title": "GUJJUS ARE THE WORST TOURISTS! - Unpopular Opinions Ep 9 ft @Aadar and @KautukSrivastavaIsHere",
         "videoId": "x8okB1YPpXk",
         "guest": "Aadar Malik, Kautuk Srivastava",
         "publishedAt": "2024-11-20T06:30:08.000Z",
-        "duration": 2592
+        "duration": 2592,
+        "number": 13
       },
       {
         "title": "Idli Dosa BETTER than Butter Chicken #unpopularopinions 10 ft ​⁠@SumukhiSuresh ​⁠@KumarVarunOfficial",
         "videoId": "9cHJER7N9i8",
         "guest": "Sumukhi Suresh, Kumar Varun",
         "publishedAt": "2024-12-04T06:30:08.000Z",
-        "duration": 1166
+        "duration": 1166,
+        "number": 14
       },
       {
         "title": "PARLE G IS THE WORST BISCUIT! #unpopularopinions 11 ft ​⁠‪@SumukhiSuresh‬ ​⁠‪@KumarVarunOfficial‬",
@@ -3523,7 +3632,8 @@
         "videoId": "pO3uzTJaJUc",
         "guest": "Rohan Joshi, Hoezaay",
         "publishedAt": "2026-06-06T12:30:06.000Z",
-        "duration": 3520
+        "duration": 3520,
+        "season": 2
       },
       {
         "title": "Cricket Is Overrated! ft. Atul Khatri & Viraj Ghelani | Unpopular Opinions S2-E2",
@@ -3574,13 +3684,7 @@
         "publishedAt": "2026-12-03T13:30:06.000Z",
         "duration": 3743
       }
-    ],
-    "category": "Panel shows",
-    "description": "",
-    "coverVideoId": "2ce3oLxpX70",
-    "sourceUrl": "https://www.youtube.com/@SahilShahcomedy/videos",
-    "checkedAt": "19 Dec 2026",
-    "availabilityNote": ""
+    ]
   },
   {
     "name": "Pitch Please",
@@ -3675,7 +3779,7 @@
     "description": "",
     "coverVideoId": "u4G2FGDYooM",
     "sourceUrl": "https://www.youtube.com/playlist?list=PLylEMeSHBFkdtUu7Pz1gpXFBJAO6G8LE7",
-    "checkedAt": "22 Dec 2026",
+    "checkedAt": "30 Dec 2026",
     "availabilityNote": ""
   },
   {

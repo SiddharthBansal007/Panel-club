@@ -26,7 +26,10 @@ for(const show of shows){
  if(!show.episodes?.length)errors.push(`Show has no episodes: ${show.name}`);
  if(show.episodes?.[0]?.videoId!==show.coverVideoId)errors.push(`Cover is not episode 1 for ${show.name}`);
 
+ if(show.numbering!==undefined&&!['continue','sequential'].includes(show.numbering))errors.push(`Unknown numbering mode for ${show.name}: ${show.numbering}`);
+
  for(const episode of show.episodes??[]){
+  for(const field of ['season','number'])if(episode[field]!==undefined&&!(Number.isInteger(episode[field])&&episode[field]>0))errors.push(`Invalid ${field}: ${show.name} — ${episode.title}`);
   if(episode.publishedAt!==undefined&&!Number.isFinite(Date.parse(episode.publishedAt)))errors.push(`Invalid publication date: ${show.name} — ${episode.title}`);
   const creditedGuest=(guestOverrides[episode.videoId]??episode.guest??'').trim();
   const names=guestPanelists(show.host,creditedGuest);
