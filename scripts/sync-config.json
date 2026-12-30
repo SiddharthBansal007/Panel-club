@@ -94,6 +94,10 @@
     },
     "Pitch Please": {
       "include": "pitch\\s*please"
+    },
+    "Kaand Tell Anyone": {
+      "include": "kaand\\s*tell",
+      "channelId": "UCfRxj2eDIc21mGQyZyEOlyg"
     }
   }
 }

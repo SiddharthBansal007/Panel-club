@@ -3677,5 +3677,24 @@
     "sourceUrl": "https://www.youtube.com/playlist?list=PLylEMeSHBFkdtUu7Pz1gpXFBJAO6G8LE7",
     "checkedAt": "22 Dec 2026",
     "availabilityNote": ""
+  },
+  {
+    "name": "Kaand Tell Anyone",
+    "host": "Rajat Sood",
+    "episodes": [
+      {
+        "title": "KAAND TELL ANYONE EP 01 | Wild & Crazy Stories |  ⁨@ComicKaustubhAgarwal⁩⁨ @kushagrasrivastavaa⁩ ​",
+        "videoId": "Q4SohIahu3A",
+        "guest": "Kaustubh Agarwal, Kushagra Srivastava",
+        "publishedAt": "2026-12-29T18:10:08.000Z",
+        "duration": 4411
+      }
+    ],
+    "category": "Panel shows",
+    "description": "",
+    "coverVideoId": "Q4SohIahu3A",
+    "sourceUrl": "https://www.youtube.com/@RajatSood/videos",
+    "checkedAt": "30 Dec 2026",
+    "availabilityNote": ""
   }
 ]
